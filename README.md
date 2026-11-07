@@ -96,7 +96,4 @@ Unscheduled sessions and warnings are shown on the console (menu option 5).
 - SRS: `docs/requirements/`
 - SDD: `docs/design/`
 - Checkpoint reports: `docs/checkpoints/`
-- SRS: docs/requirements/
-- SDD: docs/design/
-- Checkpoint reports: docs/checkpoints/
-- Test results: docs/testing/Test-Results.pdf
+- Test results: `docs/testing/Test-Results.pdf`
