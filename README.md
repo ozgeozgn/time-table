@@ -81,7 +81,7 @@ Unscheduled sessions and warnings are shown on the console (menu option 5).
 
 | Version | Tag | Date | Summary |
 |---|---|---|---|
-| Code v1 | `code-v1` | DD.MM.YYYY | Project skeleton and main menu |
+| Code v1 | `code-v1` | 07.11.2026 | Project skeleton and main menu |
 
 ## Known Limitations
 
