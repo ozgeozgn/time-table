@@ -64,9 +64,45 @@ public class ConsoleMenu {
         }
     }
 
+    /** Screen 2: reads the input files and shows the counts and warnings (FR-01 – FR-07, FR-36 – FR-38). */
     private void loadData() {
-        // TODO (code-v2): loader.loadAll("data"), then show counts and warnings (Screen 2)
-        System.out.println("Load input data: not implemented yet (planned for code-v2).");
+        System.out.println("=== LOAD INPUT DATA ===");
+        loader.loadAll("data");
+        scheduler = null;   // a new data set needs a new timetable
+
+        if (!loader.getCourses().isEmpty() || !loader.getInstructors().isEmpty()) {
+            int mandatory = 0;
+            for (SpecialRequest r : loader.getRequests()) {
+                if (r.isMandatory()) {
+                    mandatory++;
+                }
+            }
+            int preferred = loader.getRequests().size() - mandatory;
+            System.out.println("Reading data/courses.csv ........ " + loader.getCourses().size() + " courses loaded");
+            System.out.println("Reading data/instructors.txt .... " + loader.getInstructors().size() + " instructors loaded");
+            System.out.println("Reading data/rooms.csv .......... " + loader.getRooms().size() + " rooms loaded");
+            System.out.println("Reading data/constraints.txt .... " + loader.getRequests().size() + " requests loaded ("
+                    + mandatory + " mandatory, " + preferred + " preferred)");
+        }
+
+        if (!loader.getWarnings().isEmpty()) {
+            System.out.println();
+            System.out.println("WARNINGS:");
+            for (String w : loader.getWarnings()) {
+                System.out.println("  " + w);
+            }
+        }
+        System.out.println();
+        if (loader.getCourses().isEmpty()) {
+            System.out.println("No courses loaded. Check the files in data/ and choose option 1 again.");
+        } else {
+            System.out.println("Data loaded with " + loader.getWarnings().size() + " warnings.");
+        }
+        System.out.print("Press Enter to return to the main menu...");
+        if (scanner.hasNextLine()) {
+            scanner.nextLine();
+        }
+        System.out.println();
     }
 
     private void generateTimetable() {
