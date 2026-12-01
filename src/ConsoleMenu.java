@@ -105,9 +105,20 @@ public class ConsoleMenu {
         System.out.println();
     }
 
+    /** Screen 3: runs the algorithm on the loaded data and shows the result of every session (FR-08 – FR-16). */
     private void generateTimetable() {
-        // TODO (code-v3): scheduler = new Scheduler(loader); scheduler.generate(); printer.printSummary(scheduler)
-        System.out.println("Generate timetable: not implemented yet (planned for code-v3).");
+        if (loader.getCourses().isEmpty()) {
+            System.out.println("No data loaded. Choose option 1 first.");
+            return;
+        }
+        scheduler = new Scheduler(loader);   // a new run starts from an empty timetable
+        scheduler.generate();
+        printer.printSummary(scheduler);
+        System.out.print("Press Enter to return to the main menu...");
+        if (scanner.hasNextLine()) {
+            scanner.nextLine();
+        }
+        System.out.println();
     }
 
     private void viewYearTimetable() {
