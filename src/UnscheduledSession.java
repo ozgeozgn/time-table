@@ -12,4 +12,16 @@ public class UnscheduledSession {
         this.problemType = problemType;
         this.reason = reason;
     }
+
+    public Session getSession() {
+        return session;
+    }
+
+    public ProblemType getProblemType() {
+        return problemType;
+    }
+
+    public String getReason() {
+        return reason;
+    }
 }
