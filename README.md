@@ -18,7 +18,7 @@ A Java console application that automatically creates a weekly course timetable 
 
 From the repository root:
 
-    javac -d out src/*.java
+    javac -encoding UTF-8 -d out src/*.java
     java -cp out Main
 
 ### Running in IntelliJ IDEA
@@ -82,10 +82,11 @@ Unscheduled sessions and warnings are shown on the console (menu option 5).
 | Version | Tag | Date | Summary |
 |---|---|---|---|
 | Code v1 | `code-v1` | 07.11.2026 | Project skeleton and main menu |
+| Code v2 | `code-v2` | 01.12.2026 | Input file processing and object management (option 1, Screen 2) |
 
 ## Known Limitations
 
-- Code v1 contains only the main menu; menu options 1–8 are not implemented yet.
+- Code v2: only option 1 (load input data) works; options 2–8 are not implemented yet.
 - Classroom request emails are only saved as text files; the program does not send email.
 - The program works with whole-hour slots between 09:00 and 17:00, Monday to Friday.
 - The scheduling algorithm does not guarantee an optimal timetable; some sessions may remain unscheduled and are listed with a reason.
