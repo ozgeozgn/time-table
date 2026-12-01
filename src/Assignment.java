@@ -15,7 +15,25 @@ public class Assignment {
 
     /** True if this assignment overlaps a block of the given hours starting at the slot. */
     public boolean overlaps(TimeSlot slot, int hours) {
-        // TODO (code-v3)
-        return false;
+        if (this.slot.getDay() != slot.getDay()) {
+            return false;
+        }
+        int start = this.slot.getSlot();
+        int end = start + session.getHours();              // first free slot after this assignment
+        int otherStart = slot.getSlot();
+        int otherEnd = otherStart + hours;
+        return start < otherEnd && otherStart < end;
+    }
+
+    public Session getSession() {
+        return session;
+    }
+
+    public TimeSlot getSlot() {
+        return slot;
+    }
+
+    public Room getRoom() {
+        return room;
     }
 }

@@ -31,8 +31,7 @@ public class Room {
 
     /** True if the room type matches and the capacity is large enough (HC-05, HC-06). */
     public boolean isSuitableFor(Session s) {
-        // TODO (code-v3)
-        return false;
+        return type == s.getRequiredRoomType() && capacity >= s.getCourse().getStudents();
     }
 
     /** True if no hour of the block is an unavailable slot of the room (HC-09). */

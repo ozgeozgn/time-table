@@ -32,7 +32,6 @@ public class Session {
 
     /** THEORY needs a CLASSROOM, LAB needs a LABORATORY (SRS Q3, HC-06). */
     public RoomType getRequiredRoomType() {
-        // TODO (code-v3)
-        return null;
+        return (type == SessionType.THEORY) ? RoomType.CLASSROOM : RoomType.LABORATORY;
     }
 }
