@@ -15,8 +15,14 @@ public class Timetable {
         this.yearGrid = new Session[4][5][8];
     }
 
+    /** Adds the assignment to the list and marks every hour of the block in the year grid. */
     public void assign(Assignment a) {
-        // TODO (code-v3): add to the list and fill the year grid
+        assignments.add(a);
+        Session s = a.getSession();
+        int year = s.getCourse().getYear() - 1;
+        for (int h = 0; h < s.getHours(); h++) {
+            yearGrid[year][a.getSlot().getDay()][a.getSlot().getSlot() + h] = s;
+        }
     }
 
     /** Removes the assignment of the session and returns it, or null if it was not assigned. */
@@ -25,21 +31,42 @@ public class Timetable {
         return null;
     }
 
-    /** HC-03 */
+    /** HC-03: true if no hour of the block is already used by the session's year group. */
     public boolean isYearFree(Session s, TimeSlot slot) {
-        // TODO (code-v3)
-        return false;
+        if (!slot.fitsInDay(s.getHours())) {   // the grid has no slots after 17:00
+            return false;
+        }
+        int year = s.getCourse().getYear() - 1;
+        for (int h = 0; h < s.getHours(); h++) {
+            if (yearGrid[year][slot.getDay()][slot.getSlot() + h] != null) {
+                return false;
+            }
+        }
+        return true;
     }
 
-    /** HC-01 */
+    /** HC-01: true if the session's instructor teaches nothing else during the block. */
     public boolean isInstructorFree(Session s, TimeSlot slot) {
-        // TODO (code-v3)
-        return false;
+        Instructor instructor = s.getCourse().getInstructor();
+        for (Assignment a : assignments) {
+            if (a.getSession().getCourse().getInstructor() == instructor && a.overlaps(slot, s.getHours())) {
+                return false;
+            }
+        }
+        return true;
     }
 
-    /** HC-02 */
+    /** HC-02: true if nothing else is in the room during the block. */
     public boolean isRoomFree(Room room, Session s, TimeSlot slot) {
-        // TODO (code-v3)
-        return false;
+        for (Assignment a : assignments) {
+            if (a.getRoom() == room && a.overlaps(slot, s.getHours())) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public List<Assignment> getAssignments() {
+        return assignments;
     }
 }
