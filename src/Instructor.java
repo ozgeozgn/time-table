@@ -12,16 +12,29 @@ public class Instructor {
     private List<TimeSlot> unavailableSlots;
     private List<TimeSlot> preferredSlots;
 
-    public Instructor(String id, String name) {
+    public Instructor(String id, String name, List<TimeSlot> unavailableSlots, List<TimeSlot> preferredSlots) {
         this.id = id;
         this.name = name;
         this.courses = new ArrayList<>();
-        this.unavailableSlots = new ArrayList<>();
-        this.preferredSlots = new ArrayList<>();
+        this.unavailableSlots = unavailableSlots;
+        this.preferredSlots = preferredSlots;
     }
 
+    /** Assigned courses are taken from courses.csv (SRS FR-02). */
     public void addCourse(Course c) {
-        // TODO (code-v2)
+        courses.add(c);
+    }
+
+    public String getId() {
+        return id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public List<Course> getCourses() {
+        return courses;
     }
 
     /** True if no hour of the block is an unavailable slot (HC-07). */

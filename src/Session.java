@@ -15,8 +15,19 @@ public class Session {
 
     /** Returns the session name, e.g. SENG201-T or SENG201-L. */
     public String getId() {
-        // TODO (code-v2)
-        return null;
+        return course.getCode() + (type == SessionType.THEORY ? "-T" : "-L");
+    }
+
+    public Course getCourse() {
+        return course;
+    }
+
+    public SessionType getType() {
+        return type;
+    }
+
+    public int getHours() {
+        return hours;
     }
 
     /** THEORY needs a CLASSROOM, LAB needs a LABORATORY (SRS Q3, HC-06). */

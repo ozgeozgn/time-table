@@ -30,6 +30,43 @@ public class Course {
 
     /** Creates one THEORY session if theoryHours > 0 and one LAB session if labHours > 0 (FR-08). */
     private void createSessions() {
-        // TODO (code-v2)
+        if (theoryHours > 0) {
+            sessions.add(new Session(this, SessionType.THEORY, theoryHours));
+        }
+        if (labHours > 0) {
+            sessions.add(new Session(this, SessionType.LAB, labHours));
+        }
+    }
+
+    public String getCode() {
+        return code;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public int getYear() {
+        return year;
+    }
+
+    public Instructor getInstructor() {
+        return instructor;
+    }
+
+    public int getTheoryHours() {
+        return theoryHours;
+    }
+
+    public int getLabHours() {
+        return labHours;
+    }
+
+    public int getStudents() {
+        return students;
+    }
+
+    public List<Session> getSessions() {
+        return sessions;
     }
 }

@@ -1,4 +1,3 @@
-import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -11,11 +10,23 @@ public class Room {
     private int capacity;
     private List<TimeSlot> unavailableSlots;
 
-    public Room(String id, RoomType type, int capacity) {
+    public Room(String id, RoomType type, int capacity, List<TimeSlot> unavailableSlots) {
         this.id = id;
         this.type = type;
         this.capacity = capacity;
-        this.unavailableSlots = new ArrayList<>();
+        this.unavailableSlots = unavailableSlots;
+    }
+
+    public String getId() {
+        return id;
+    }
+
+    public RoomType getType() {
+        return type;
+    }
+
+    public int getCapacity() {
+        return capacity;
     }
 
     /** True if the room type matches and the capacity is large enough (HC-05, HC-06). */
