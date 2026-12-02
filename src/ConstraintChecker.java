@@ -16,7 +16,7 @@ public class ConstraintChecker {
 
     /** Runs HC-01 ... HC-09 and returns the violated codes with a message; empty if valid. */
     public List<String> check(Session s, TimeSlot slot, Room room) {
-        // TODO (code-v4: HC-07, HC-09, code-v5: HC-08)
+        // TODO (code-v5: HC-08)
         List<String> violations = new ArrayList<>();
         String time = slot.format(s.getHours());
 
@@ -33,6 +33,13 @@ public class ConstraintChecker {
             }
             if (!timetable.isYearFree(s, slot)) {
                 violations.add("HC-03: Year " + s.getCourse().getYear() + " already has a session at " + time);
+            }
+            if (!s.getCourse().getInstructor().isAvailable(slot, s.getHours())) {
+                violations.add("HC-07: instructor " + s.getCourse().getInstructor().getName()
+                        + " is unavailable at " + time);
+            }
+            if (!room.isAvailable(slot, s.getHours())) {
+                violations.add("HC-09: " + room.getId() + " is unavailable at " + time);
             }
         }
         if (room.getCapacity() < s.getCourse().getStudents()) {
