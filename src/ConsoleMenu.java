@@ -98,11 +98,7 @@ public class ConsoleMenu {
         } else {
             System.out.println("Data loaded with " + loader.getWarnings().size() + " warnings.");
         }
-        System.out.print("Press Enter to return to the main menu...");
-        if (scanner.hasNextLine()) {
-            scanner.nextLine();
-        }
-        System.out.println();
+        waitForEnter();
     }
 
     /** Screen 3: runs the algorithm on the loaded data and shows the result of every session (FR-08 – FR-16). */
@@ -114,26 +110,46 @@ public class ConsoleMenu {
         scheduler = new Scheduler(loader);   // a new run starts from an empty timetable
         scheduler.generate();
         printer.printSummary(scheduler);
-        System.out.print("Press Enter to return to the main menu...");
-        if (scanner.hasNextLine()) {
-            scanner.nextLine();
-        }
-        System.out.println();
+        waitForEnter();
     }
 
+    /** Screen 4: asks for a year group (1-4) and shows its weekly grid (FR-18). */
     private void viewYearTimetable() {
-        // TODO (code-v4): ask for a year group, then printer.printYearTimetable(...) (Screen 4)
-        System.out.println("View timetable by year group: not implemented yet (planned for code-v4).");
+        if (scheduler == null) {
+            System.out.println("No timetable yet. Choose option 2 first.");
+            return;
+        }
+        System.out.print("Year group (1-4): ");
+        if (!scanner.hasNextLine()) {
+            return;
+        }
+        String input = scanner.nextLine().trim();
+        if (!input.matches("[1-4]")) {   // NFR-02: an invalid year never stops the program
+            System.out.println("Invalid year group \"" + input + "\". Please enter a number from 1 to 4.");
+            return;
+        }
+        printer.printYearTimetable(scheduler, Integer.parseInt(input));
+        waitForEnter();
     }
 
+    /** Lists every scheduled session with title, instructor, time and room (FR-19). */
     private void viewAllSessions() {
-        // TODO (code-v4): printer.printAllSessions(...)
-        System.out.println("View all scheduled sessions: not implemented yet (planned for code-v4).");
+        if (scheduler == null) {
+            System.out.println("No timetable yet. Choose option 2 first.");
+            return;
+        }
+        printer.printAllSessions(scheduler.getTimetable());
+        waitForEnter();
     }
 
+    /** Screen 5: unscheduled sessions by problem type, then warnings (FR-20 - FR-22). */
     private void viewUnscheduled() {
-        // TODO (code-v4): printer.printUnscheduled(scheduler) (Screen 5)
-        System.out.println("View unscheduled sessions and warnings: not implemented yet (planned for code-v4).");
+        if (scheduler == null) {
+            System.out.println("No timetable yet. Choose option 2 first.");
+            return;
+        }
+        printer.printUnscheduled(scheduler);
+        waitForEnter();
     }
 
     private void modifyAssignment() {
@@ -149,5 +165,14 @@ public class ConsoleMenu {
     private void saveTimetable() {
         // TODO (code-v6): printer.saveToFile(..., "output/timetable.csv") (FR-33)
         System.out.println("Save timetable to file: not implemented yet (planned for code-v6).");
+    }
+
+    /** Waits until the coordinator presses Enter; does nothing when the input is closed. */
+    private void waitForEnter() {
+        System.out.print("Press Enter to return to the main menu...");
+        if (scanner.hasNextLine()) {
+            scanner.nextLine();
+        }
+        System.out.println();
     }
 }
