@@ -84,11 +84,12 @@ Unscheduled sessions and warnings are shown on the console (menu option 5).
 | Code v1 | `code-v1` | 07.11.2026 | Project skeleton and main menu |
 | Code v2 | `code-v2` | 01.12.2026 | Input file processing and object management (option 1, Screen 2) |
 | Code v3 | `code-v3` | 01.12.2026 | First automatic scheduling algorithm, HC-01 – HC-06 (option 2, Screen 3) |
+| Code v4 | `code-v4` | 02.12.2026 | Working core scheduling with HC-07 and HC-09; timetable views and unscheduled sessions (options 3–5, Screens 4 and 5) |
 
 ## Known Limitations
 
-- Code v3: options 1 and 2 work; options 3–8 are planned for later versions.
-- Code v3 does not yet check instructor and room unavailability (HC-07, HC-09) or special requests (HC-08).
+- Code v4: options 1–5 work; options 6–8 are planned for later versions.
+- Code v4 does not yet apply special requests (HC-08 fixed times, required rooms), instructor preferences or soft-constraint warnings (SC-01 – SC-04).
 - Classroom request emails are only saved as text files; the program does not send email.
 - The program works with whole-hour slots between 09:00 and 17:00, Monday to Friday.
 - The scheduling algorithm does not guarantee an optimal timetable; some sessions may remain unscheduled and are listed with a reason.
