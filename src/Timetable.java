@@ -27,7 +27,16 @@ public class Timetable {
 
     /** Removes the assignment of the session and returns it, or null if it was not assigned. */
     public Assignment remove(Session s) {
-        // TODO (code-v5)
+        for (Assignment a : assignments) {
+            if (a.getSession() == s) {
+                assignments.remove(a);
+                int year = s.getCourse().getYear() - 1;
+                for (int h = 0; h < s.getHours(); h++) {
+                    yearGrid[year][a.getSlot().getDay()][a.getSlot().getSlot() + h] = null;
+                }
+                return a;
+            }
+        }
         return null;
     }
 
@@ -68,5 +77,9 @@ public class Timetable {
 
     public List<Assignment> getAssignments() {
         return assignments;
+    }
+
+    public Session[][][] getYearGrid() {
+        return yearGrid;
     }
 }

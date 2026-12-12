@@ -22,8 +22,11 @@ public class SpecialRequest {
 
     /** True if this request belongs to the given session (SRS Q4). */
     public boolean appliesTo(Session s) {
-        // TODO (code-v5)
-        return false;
+        if (s.getCourse() != course) {
+            return false;
+        }
+        // LAB_BEFORE_THEORY is about the whole course; the other types name one session
+        return type == RequestType.LAB_BEFORE_THEORY || s.getType() == sessionType;
     }
 
     public RequestType getType() {
@@ -32,5 +35,13 @@ public class SpecialRequest {
 
     public boolean isMandatory() {
         return mandatory;
+    }
+
+    public TimeSlot getSlot() {
+        return slot;
+    }
+
+    public Room getRoom() {
+        return room;
     }
 }

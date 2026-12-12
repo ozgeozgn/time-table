@@ -49,7 +49,15 @@ public class Instructor {
 
     /** True if the slot is one of the preferred slots (SC-02). */
     public boolean prefers(TimeSlot slot) {
-        // TODO (code-v5)
+        for (TimeSlot p : preferredSlots) {
+            if (p.getDay() == slot.getDay() && p.getSlot() == slot.getSlot()) {
+                return true;
+            }
+        }
         return false;
+    }
+
+    public List<TimeSlot> getPreferredSlots() {
+        return preferredSlots;
     }
 }
