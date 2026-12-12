@@ -197,8 +197,36 @@ public class Scheduler {
 
     /** Suggests a time at which both the year group and the instructor are free (FR-29). */
     public TimeSlot suggestSlot(Session s) {
-        // TODO (code-v6)
-        return null;
+        SpecialRequest fixed = checker.findRequest(s, RequestType.FIXED_TIME);
+        if (fixed != null && fixed.isMandatory()) {
+            return fixed.getSlot();   // the requested time is the only possible one (HC-08)
+        }
+        // For a lab, prefer a time after its theory block (SC-01)
+        int theoryEnd = 0;
+        if (s.getType() == SessionType.LAB) {
+            for (Assignment a : timetable.getAssignments()) {
+                if (a.getSession().getCourse() == s.getCourse() && a.getSession().getType() == SessionType.THEORY) {
+                    theoryEnd = a.getSlot().getDay() * 8 + a.getSlot().getSlot() + a.getSession().getHours();
+                }
+            }
+        }
+        Instructor instructor = s.getCourse().getInstructor();
+        TimeSlot first = null;
+        for (int day = 0; day < 5; day++) {
+            for (int slot = 0; slot < 8; slot++) {
+                TimeSlot t = new TimeSlot(day, slot);
+                if (t.fitsInDay(s.getHours()) && timetable.isYearFree(s, t)
+                        && timetable.isInstructorFree(s, t) && instructor.isAvailable(t, s.getHours())) {
+                    if (day * 8 + slot >= theoryEnd) {
+                        return t;   // first free time (after the theory block for a lab)
+                    }
+                    if (first == null) {
+                        first = t;
+                    }
+                }
+            }
+        }
+        return first;   // only times before the theory block are free
     }
 
     /**
@@ -229,8 +257,17 @@ public class Scheduler {
     /** Recomputes the soft-constraint warnings of the current timetable (FR-22, FR-42). */
     private void rebuildWarnings() {
         warnings.clear();
+        List<String> gaps = new ArrayList<>();
         for (Assignment a : timetable.getAssignments()) {
             for (String w : checker.checkSoft(a.getSession(), a.getSlot())) {
+                // a gap has two neighbours; report it only once (the text before ", next to")
+                String gap = w.startsWith("SC-03") ? w.substring(0, w.indexOf(", next to")) : null;
+                if (gap != null && gaps.contains(gap)) {
+                    continue;
+                }
+                if (gap != null) {
+                    gaps.add(gap);
+                }
                 if (!warnings.contains(w)) {
                     warnings.add(w);
                 }
