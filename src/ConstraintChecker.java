@@ -124,8 +124,8 @@ public class ConstraintChecker {
         int[] with = longestGap(day, null);
         int[] without = longestGap(day, s);
         if (with[0] >= MIN_GAP && with[0] > without[0]) {
-            warnings.add(String.format("SC-03: Year %d will have a %d-hour gap on %s (%02d:00-%02d:00)",
-                    course.getYear(), with[0], DAY_NAMES[slot.getDay()], 9 + with[1], 9 + with[1] + with[0]));
+            warnings.add(String.format("SC-03: Year %d will have a %d-hour gap on %s (%02d:00-%02d:00), next to %s",
+                    course.getYear(), with[0], DAY_NAMES[slot.getDay()], 9 + with[1], 9 + with[1] + with[0], s.getId()));
         }
 
         // SC-04 is always satisfied: every block is placed in consecutive slots

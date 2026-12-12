@@ -1,8 +1,12 @@
-import java.io.BufferedReader;
 import java.io.File;
-import java.io.FileReader;
 import java.io.IOException;
+import java.nio.ByteBuffer;
+import java.nio.charset.CharacterCodingException;
+import java.nio.charset.Charset;
+import java.nio.charset.CodingErrorAction;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -267,6 +271,19 @@ public class DataLoader {
             }
             boolean mandatory = last.equals("MANDATORY");
 
+            boolean duplicate = false;
+            for (SpecialRequest r : requests) {
+                if (r.getType() == type && r.getCourse() == course
+                        && (type == RequestType.LAB_BEFORE_THEORY || r.getSessionType() == sessionType)) {
+                    duplicate = true;
+                }
+            }
+            if (duplicate) {   // one request of each type per session, so the result is never ambiguous
+                warnings.add(file + ", line " + lineNo + ": second " + type + " request for " + sessionId
+                        + " -> request ignored");
+                continue;
+            }
+
             String value = f[2].trim();
             TimeSlot slot = null;
             Room room = null;
@@ -307,17 +324,30 @@ public class DataLoader {
     /** Returns all lines of a UTF-8 file; a missing or unreadable file gives a warning. */
     private List<String> readLines(String path) {
         List<String> lines = new ArrayList<>();
-        try (BufferedReader reader = new BufferedReader(new FileReader(path, StandardCharsets.UTF_8))) {
-            String line = reader.readLine();
-            if (line != null && line.startsWith("﻿")) {   // remove the BOM some editors add
-                line = line.substring(1);
-            }
-            while (line != null) {
-                lines.add(line);
-                line = reader.readLine();
+        String text;
+        try {
+            byte[] bytes = Files.readAllBytes(Paths.get(path));
+            try {
+                text = StandardCharsets.UTF_8.newDecoder()
+                        .onMalformedInput(CodingErrorAction.REPORT)
+                        .decode(ByteBuffer.wrap(bytes)).toString();
+            } catch (CharacterCodingException e) {
+                // not UTF-8: Notepad "ANSI" and Excel CSV files on Turkish Windows use Windows-1254
+                text = new String(bytes, Charset.forName("windows-1254"));
+                warnings.add(new File(path).getName() + ": not saved as UTF-8 -> read as Windows-1254 (Turkish)");
             }
         } catch (IOException e) {
             warnings.add(new File(path).getName() + ": could not be read (" + e.getMessage() + ")");
+            return lines;
+        }
+        if (text.startsWith("\uFEFF")) {   // remove the BOM some editors add
+            text = text.substring(1);
+        }
+        for (String line : text.split("\\r?\\n", -1)) {
+            lines.add(line);
+        }
+        if (!lines.isEmpty() && lines.get(lines.size() - 1).isEmpty()) {
+            lines.remove(lines.size() - 1);   // the line break at the end of the file
         }
         return lines;
     }

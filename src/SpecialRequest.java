@@ -29,6 +29,14 @@ public class SpecialRequest {
         return type == RequestType.LAB_BEFORE_THEORY || s.getType() == sessionType;
     }
 
+    public Course getCourse() {
+        return course;
+    }
+
+    public SessionType getSessionType() {
+        return sessionType;
+    }
+
     public RequestType getType() {
         return type;
     }
