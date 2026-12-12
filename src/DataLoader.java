@@ -6,6 +6,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 /**
@@ -249,7 +250,7 @@ public class DataLoader {
 
             RequestType type;
             try {
-                type = RequestType.valueOf(f[1].trim().toUpperCase());
+                type = RequestType.valueOf(f[1].trim().toUpperCase(Locale.ROOT));
             } catch (IllegalArgumentException e) {
                 warnings.add(file + ", line " + lineNo + ": invalid request type \"" + f[1].trim() + "\" -> request ignored");
                 continue;
@@ -259,7 +260,7 @@ public class DataLoader {
                 continue;
             }
 
-            String last = f[3].trim().toUpperCase();
+            String last = f[3].trim().toUpperCase(Locale.ROOT);
             if (!last.equals("MANDATORY") && !last.equals("PREFERRED")) {
                 warnings.add(file + ", line " + lineNo + ": \"" + f[3].trim() + "\" is not MANDATORY or PREFERRED -> request ignored");
                 continue;
