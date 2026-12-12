@@ -1,3 +1,4 @@
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.Scanner;
@@ -98,7 +99,8 @@ public class ConsoleMenu {
         if (loader.getCourses().isEmpty()) {
             System.out.println("No courses loaded. Check the files in data/ and choose option 1 again.");
         } else {
-            System.out.println("Data loaded with " + loader.getWarnings().size() + " warnings.");
+            int n = loader.getWarnings().size();
+            System.out.println("Data loaded with " + n + (n == 1 ? " warning." : " warnings."));
         }
         waitForEnter();
     }
@@ -168,7 +170,7 @@ public class ConsoleMenu {
         String id = scanner.nextLine().trim().toUpperCase(Locale.ROOT);
         Assignment current = null;
         for (Assignment a : scheduler.getTimetable().getAssignments()) {
-            if (a.getSession().getId().equals(id)) {
+            if (a.getSession().getId().equalsIgnoreCase(id)) {   // codes in the files may be lower case
                 current = a;
             }
         }
@@ -177,6 +179,7 @@ public class ConsoleMenu {
             return;
         }
         Session session = current.getSession();
+        id = session.getId();
         System.out.println("Current assignment: " + current.getSlot().format(session.getHours())
                 + ", " + current.getRoom().getId());
         System.out.print("1 = move, 2 = remove: ");
@@ -207,7 +210,12 @@ public class ConsoleMenu {
             }
             System.out.print("New room         : ");
             String roomId = scanner.hasNextLine() ? scanner.nextLine().trim().toUpperCase(Locale.ROOT) : "";
-            Room room = loader.getRooms().get(roomId);
+            Room room = null;
+            for (Room r : loader.getRooms().values()) {
+                if (r.getId().equalsIgnoreCase(roomId)) {   // room IDs in rooms.csv may be lower case
+                    room = r;
+                }
+            }
             if (room == null) {
                 System.out.println("Room \"" + roomId + "\" not found. Nothing changed.");
                 return;
@@ -270,14 +278,69 @@ public class ConsoleMenu {
         return scanner.hasNextLine() && scanner.nextLine().trim().equalsIgnoreCase("y");
     }
 
+    /** Screen 7: lists NO_ROOM sessions, suggests a time and drafts the classroom request email (FR-28 - FR-31, FR-41). */
     private void createClassroomRequest() {
-        // TODO (code-v6): choose a NO_ROOM session; emailGenerator.createDraft(...) and saveDraft(...) (Screen 7)
-        System.out.println("Generate classroom request email: not implemented yet (planned for code-v6).");
+        if (scheduler == null) {
+            System.out.println("No timetable yet. Choose option 2 first.");
+            return;
+        }
+        System.out.println("=== CLASSROOM REQUEST ===");
+        List<UnscheduledSession> noRoom = new ArrayList<>();
+        for (UnscheduledSession u : scheduler.getUnscheduled()) {
+            if (u.getProblemType() == ProblemType.NO_ROOM) {
+                noRoom.add(u);
+            }
+        }
+        if (noRoom.isEmpty()) {
+            System.out.println("Every session has a suitable room. No classroom request is needed.");
+            return;
+        }
+        System.out.println("Sessions without a suitable room:");
+        for (int i = 0; i < noRoom.size(); i++) {
+            Session s = noRoom.get(i).getSession();
+            String type = (s.getRequiredRoomType() == RoomType.CLASSROOM) ? "Classroom" : "Laboratory";
+            System.out.printf("  %d. %-10s (Year %d, %d students, %s, %d h)%n", i + 1, s.getId(),
+                    s.getCourse().getYear(), s.getCourse().getStudents(), type, s.getHours());
+        }
+        System.out.print("Select a session: ");
+        String input = scanner.hasNextLine() ? scanner.nextLine().trim() : "";
+        int choice = -1;
+        if (input.matches("\\d{1,3}")) {
+            choice = Integer.parseInt(input);
+        }
+        if (choice < 1 || choice > noRoom.size()) {
+            System.out.println("Invalid choice \"" + input + "\". Please enter a number from 1 to " + noRoom.size() + ".");
+            return;
+        }
+        UnscheduledSession selected = noRoom.get(choice - 1);
+        Session session = selected.getSession();
+        TimeSlot slot = scheduler.suggestSlot(session);   // FR-29
+        System.out.println("Suggested time (year group and instructor both free): "
+                + (slot == null ? "none found" : slot.format(session.getHours())));
+
+        String draft = emailGenerator.createDraft(selected, slot);   // FR-30
+        System.out.println();
+        System.out.println("------------------- EMAIL DRAFT -------------------");
+        System.out.print(draft);   // FR-31
+        System.out.println("---------------------------------------------------");
+        if (askYesNo("Save this email to a file? (y/n): ")) {
+            String path = "output/classroom_request_" + session.getCourse().getCode() + ".txt";
+            if (emailGenerator.saveDraft(draft, path)) {   // FR-41
+                System.out.println("Saved to " + path);
+            }
+        } else {
+            System.out.println("The draft was not saved.");
+        }
+        waitForEnter();
     }
 
+    /** Saves the current timetable to output/timetable.csv (FR-33). */
     private void saveTimetable() {
-        // TODO (code-v6): printer.saveToFile(..., "output/timetable.csv") (FR-33)
-        System.out.println("Save timetable to file: not implemented yet (planned for code-v6).");
+        if (scheduler == null) {
+            System.out.println("No timetable yet. Choose option 2 first.");
+            return;
+        }
+        printer.saveToFile(scheduler.getTimetable(), "output/timetable.csv");
     }
 
     /** Waits until the coordinator presses Enter; does nothing when the input is closed. */

@@ -1,3 +1,8 @@
+import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.PrintWriter;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -13,11 +18,16 @@ public class ReportPrinter {
         System.out.println("Step 1/2: Processing fixed-time requests...");
         int scheduled = 0;
         boolean step2 = false;
+        boolean anyFixed = false;
         for (Session session : s.getSessions()) {
             SpecialRequest fixed = s.getChecker().findRequest(session, RequestType.FIXED_TIME);
             boolean isFixed = fixed != null && fixed.isMandatory();
+            anyFixed = anyFixed || isFixed;
             if (!isFixed && !step2) {
                 step2 = true;
+                if (!anyFixed) {
+                    System.out.println("  (no mandatory fixed-time requests)");
+                }
                 System.out.println();
                 System.out.println("Step 2/2: Scheduling remaining sessions (course code order, theory before lab)...");
             }
@@ -34,7 +44,8 @@ public class ReportPrinter {
                 if (isFixed) {
                     note = "   (fixed by request)";
                 } else if (room != null && room.getRoom() == placed.getRoom()) {
-                    note = "   (special request: must use " + room.getRoom().getId() + ")";
+                    note = room.isMandatory() ? "   (special request: must use " + room.getRoom().getId() + ")"
+                            : "   (preferred room " + room.getRoom().getId() + ")";
                 }
                 System.out.printf("  [OK]   %-10s %-16s %-6s%s%n", session.getId(),
                         placed.getSlot().format(session.getHours()), placed.getRoom().getId(), note);
@@ -86,6 +97,9 @@ public class ReportPrinter {
             for (int day = 0; day < 5; day++) {
                 String c = (cells[day][slot] == null) ? "" : cells[day][slot];
                 if (c.length() > 14) {
+                    c = c.substring(0, c.indexOf(' '));   // session only; the room is in "Session details"
+                }
+                if (c.length() > 14) {
                     c = c.substring(0, 14);
                 }
                 row.append(String.format(" %-14s |", c));
@@ -96,7 +110,8 @@ public class ReportPrinter {
         System.out.println("T = Theory, L = Laboratory");
 
         if (!ofYear.isEmpty()) {
-            ofYear.sort(Comparator.comparing((Assignment a) -> a.getSession().getId()));
+            ofYear.sort(Comparator.comparing((Assignment a) -> a.getSession().getCourse().getCode())
+                    .thenComparing(a -> a.getSession().getType()));
             System.out.println();
             System.out.println("Session details:");
             for (Assignment a : ofYear) {
@@ -193,8 +208,41 @@ public class ReportPrinter {
                 a.getRoom().getId());
     }
 
-    /** Writes output/timetable.csv (FR-33). */
-    public void saveToFile(Timetable t, String path) {
-        // TODO (code-v6)
+    /** Writes output/timetable.csv, one line per scheduled session (FR-33); returns false on a write error. */
+    public boolean saveToFile(Timetable t, String path) {
+        List<Assignment> all = new ArrayList<>(t.getAssignments());
+        all.sort(Comparator.comparing((Assignment a) -> a.getSession().getCourse().getYear())
+                .thenComparing(a -> a.getSlot().getDay())
+                .thenComparing(a -> a.getSlot().getSlot()));
+        File file = new File(path);
+        if (file.getParentFile() != null) {
+            file.getParentFile().mkdirs();
+        }
+        try (PrintWriter out = new PrintWriter(new FileWriter(file, StandardCharsets.UTF_8))) {
+            out.println("year,day,start,end,session,course,title,instructor,room");
+            String[] days = {"Mon", "Tue", "Wed", "Thu", "Fri"};
+            for (Assignment a : all) {
+                Session s = a.getSession();
+                int start = 9 + a.getSlot().getSlot();
+                out.println(s.getCourse().getYear() + "," + days[a.getSlot().getDay()] + ","
+                        + String.format("%02d:00,%02d:00", start, start + s.getHours()) + ","
+                        + s.getId() + "," + s.getCourse().getCode() + ","
+                        + csv(s.getCourse().getTitle()) + "," + csv(s.getCourse().getInstructor().getName()) + ","
+                        + a.getRoom().getId());
+            }
+            System.out.println("Saved " + all.size() + " sessions to " + path);
+            return true;
+        } catch (IOException e) {
+            System.out.println("Could not write " + path + " (" + e.getMessage() + ")");
+            return false;
+        }
+    }
+
+    /** Puts a CSV value in quotes if it contains a comma or a quote. */
+    private String csv(String value) {
+        if (value.contains(",") || value.contains("\"")) {
+            return "\"" + value.replace("\"", "\"\"") + "\"";
+        }
+        return value;
     }
 }
