@@ -10,9 +10,17 @@ public class ReportPrinter {
     /** Result of every session and the summary line (Screen 3). */
     public void printSummary(Scheduler s) {
         System.out.println("=== AUTOMATIC TIMETABLE GENERATION ===");
-        System.out.println("Scheduling sessions (course code order, theory before lab)...");
+        System.out.println("Step 1/2: Processing fixed-time requests...");
         int scheduled = 0;
+        boolean step2 = false;
         for (Session session : s.getSessions()) {
+            SpecialRequest fixed = s.getChecker().findRequest(session, RequestType.FIXED_TIME);
+            boolean isFixed = fixed != null && fixed.isMandatory();
+            if (!isFixed && !step2) {
+                step2 = true;
+                System.out.println();
+                System.out.println("Step 2/2: Scheduling remaining sessions (course code order, theory before lab)...");
+            }
             Assignment placed = null;
             for (Assignment a : s.getTimetable().getAssignments()) {
                 if (a.getSession() == session) {
@@ -21,8 +29,15 @@ public class ReportPrinter {
             }
             if (placed != null) {
                 scheduled++;
-                System.out.printf("  [OK]   %-10s %-16s %s%n", session.getId(),
-                        placed.getSlot().format(session.getHours()), placed.getRoom().getId());
+                SpecialRequest room = s.getChecker().findRequest(session, RequestType.REQUIRED_ROOM);
+                String note = "";
+                if (isFixed) {
+                    note = "   (fixed by request)";
+                } else if (room != null && room.getRoom() == placed.getRoom()) {
+                    note = "   (special request: must use " + room.getRoom().getId() + ")";
+                }
+                System.out.printf("  [OK]   %-10s %-16s %-6s%s%n", session.getId(),
+                        placed.getSlot().format(session.getHours()), placed.getRoom().getId(), note);
             } else {
                 for (UnscheduledSession u : s.getUnscheduled()) {
                     if (u.getSession() == session) {

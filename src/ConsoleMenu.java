@@ -1,3 +1,5 @@
+import java.util.List;
+import java.util.Locale;
 import java.util.Scanner;
 
 /**
@@ -152,9 +154,120 @@ public class ConsoleMenu {
         waitForEnter();
     }
 
+    /** Screen 6: moves or removes an assignment after the hard-constraint checks (FR-23 - FR-27). */
     private void modifyAssignment() {
-        // TODO (code-v5): read session, day, start time and room; scheduler.modify(...) (Screen 6)
-        System.out.println("Modify / remove an assignment: not implemented yet (planned for code-v5).");
+        if (scheduler == null) {
+            System.out.println("No timetable yet. Choose option 2 first.");
+            return;
+        }
+        System.out.println("=== MODIFY / REMOVE AN ASSIGNMENT ===");
+        System.out.print("Session to modify (e.g. SENG203-L): ");
+        if (!scanner.hasNextLine()) {
+            return;
+        }
+        String id = scanner.nextLine().trim().toUpperCase(Locale.ROOT);
+        Assignment current = null;
+        for (Assignment a : scheduler.getTimetable().getAssignments()) {
+            if (a.getSession().getId().equals(id)) {
+                current = a;
+            }
+        }
+        if (current == null) {
+            System.out.println("\"" + id + "\" is not a scheduled session. See options 4 and 5.");
+            return;
+        }
+        Session session = current.getSession();
+        System.out.println("Current assignment: " + current.getSlot().format(session.getHours())
+                + ", " + current.getRoom().getId());
+        System.out.print("1 = move, 2 = remove: ");
+        String action = scanner.hasNextLine() ? scanner.nextLine().trim() : "";
+
+        if (action.equals("2")) {   // FR-24
+            if (askYesNo("Remove " + id + "? It becomes unscheduled. (y/n): ")) {
+                scheduler.remove(session);
+                System.out.println("Assignment removed: " + id + " is now unscheduled.");
+            } else {
+                System.out.println("Nothing changed.");
+            }
+            return;
+        }
+        if (!action.equals("1")) {
+            System.out.println("Invalid choice \"" + action + "\". Nothing changed.");
+            return;
+        }
+
+        TimeSlot oldSlot = current.getSlot();
+        Room oldRoom = current.getRoom();
+        boolean again = true;
+        while (again) {
+            again = false;
+            TimeSlot slot = readSlot();
+            if (slot == null) {
+                return;
+            }
+            System.out.print("New room         : ");
+            String roomId = scanner.hasNextLine() ? scanner.nextLine().trim().toUpperCase(Locale.ROOT) : "";
+            Room room = loader.getRooms().get(roomId);
+            if (room == null) {
+                System.out.println("Room \"" + roomId + "\" not found. Nothing changed.");
+                return;
+            }
+
+            System.out.println();
+            System.out.println("Checking hard constraints...");
+            List<String> violations = scheduler.modify(session, slot, room);   // FR-25
+            if (!violations.isEmpty()) {   // FR-26
+                for (String v : violations) {
+                    System.out.println("  [X] " + v);
+                }
+                System.out.println("Modification REJECTED. The current assignment is kept.");
+                again = askYesNo("Try another option? (y/n): ");
+                continue;
+            }
+            System.out.println("  [OK] All hard constraints satisfied.");
+            List<String> soft = scheduler.getChecker().checkSoft(session, slot);
+            if (!soft.isEmpty()) {   // FR-27: warn and ask before keeping the change
+                for (String w : soft) {
+                    System.out.println("  [!]  " + w);
+                }
+                if (!askYesNo("Apply the change anyway? (y/n): ")) {
+                    scheduler.modify(session, oldSlot, oldRoom);
+                    System.out.println("Change cancelled. The previous assignment is kept.");
+                    return;
+                }
+            }
+            System.out.println("Assignment updated: " + id + " -> " + slot.format(session.getHours()) + ", " + room.getId());
+        }
+    }
+
+    /** Reads a day (Mon-Fri) and a start time (09:00-16:00); returns null after an invalid entry. */
+    private TimeSlot readSlot() {
+        String[] days = {"MON", "TUE", "WED", "THU", "FRI"};
+        System.out.print("New day (Mon-Fri): ");
+        String day = scanner.hasNextLine() ? scanner.nextLine().trim().toUpperCase(Locale.ROOT) : "";
+        int d = -1;
+        for (int i = 0; i < days.length; i++) {
+            if (day.length() >= 3 && day.startsWith(days[i])) {
+                d = i;
+            }
+        }
+        System.out.print("New start time   : ");
+        String time = scanner.hasNextLine() ? scanner.nextLine().trim() : "";
+        int hour = -1;
+        if (time.matches("\\d{1,2}(:00)?")) {
+            hour = Integer.parseInt(time.split(":")[0]);
+        }
+        if (d < 0 || hour < 9 || hour > 16) {
+            System.out.println("Invalid day or time (\"" + day + "\", \"" + time + "\"). Nothing changed.");
+            return null;
+        }
+        return new TimeSlot(d, hour - 9);
+    }
+
+    /** Asks a yes/no question; only "y" counts as yes. */
+    private boolean askYesNo(String text) {
+        System.out.print(text);
+        return scanner.hasNextLine() && scanner.nextLine().trim().equalsIgnoreCase("y");
     }
 
     private void createClassroomRequest() {
