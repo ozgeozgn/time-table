@@ -62,9 +62,11 @@ Start with option 1; the other options need the loaded data.
 Generated files are saved in `output/`:
 
 - `timetable.csv` — all scheduled sessions, one line per session (FR-33)
-- `classroom_request_<COURSE>.txt` — a classroom request email draft for a NO ROOM session, e.g. `classroom_request_SENG201.txt` (FR-41)
+- `classroom_request_<COURSE>.txt` — a classroom request email draft for a NO ROOM session, e.g. `classroom_request_SENG101.txt` (FR-41)
 
 Unscheduled sessions and warnings are shown on the console (menu option 5).
+
+The files in `output/` in the repository are sample outputs of the instructor's sample data (options 1, 2, 7 with SENG101-L, 8). With this data, option 2 ends with `SUMMARY  Total sessions: 10 | Scheduled: 7 | Unscheduled: 3 | Warnings: 0`.
 
 ## Repository Structure
 
@@ -99,6 +101,7 @@ Unscheduled sessions and warnings are shown on the console (menu option 5).
 - Rooms are tried in alphabetical order, not smallest first, so a small class can take a large room that a later course needs.
 - When a session without a fixed time cannot be placed, the reason is the general "no slot and room satisfy all hard constraints" and does not name the rule (e.g. an instructor who is unavailable all week, TC-06).
 - A preferred fixed time is tried before the instructor's preferred hours, so it can cause an SC-02 warning (TC-14).
+- Option 6 moves or removes scheduled sessions only; a removed or unscheduled session can be placed again only by generating the timetable again (option 2).
 - Soft constraints (e.g. instructor preferences) are applied when possible, not always; every violation is listed as a warning (option 5).
 
 ## Documents
