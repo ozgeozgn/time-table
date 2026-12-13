@@ -23,13 +23,11 @@ cd docs/testing/test-data/TC-02
 java -cp ../../../../out Main < input.txt
 ```
 
-## Local Test Execution (December 13, 2026)
+## Reproduced runs
 
-The following test cases were executed locally using the compiled Java application. Actual console output was compared with the expected output using `diff`.
+Each member compiled tag `final` on their own computer and repeated TC-02 and TC-11. The actual console output was compared with the saved `console.txt`.
 
-| Test Case | Description | Result |
-|---|---|---|
-| TC-02 | Rejecting a timetable modification that violates HC-01 and preserving the original assignment. | PASS |
-| TC-11 | Rejecting an invalid classroom selection and generating and saving a classroom request email. | PASS |
-
-Both test cases produced console outputs identical to their expected `console.txt` files.
+| Date | Member | Environment | Result |
+|---|---|---|---|
+| 13.12.2026 | Elif Göndür | Windows 11, Java 17.0.21 (Temurin), IntelliJ terminal (PowerShell) | Option 2 on the sample data: 10 sessions, 7 scheduled, 3 unscheduled, 0 warnings. TC-02 and TC-11: the output is the same as `console.txt` (`Compare-Object` shows no difference). |
+| 13.12.2026 | Özge Özgen | macOS (MacBook Pro), terminal | TC-02 (a change that breaks HC-01 is rejected and the original assignment is kept) and TC-11 (an invalid room is rejected; the classroom request email is generated and saved): **PASS**, the output is the same as `console.txt` (`diff` shows no difference). |
