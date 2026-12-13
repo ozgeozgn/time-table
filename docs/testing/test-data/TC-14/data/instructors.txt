@@ -1,0 +1,4 @@
+# id; name; unavailable slots; preferred times
+I01;Dr. Kaya;Mon 09-12;
+I02;Dr. Demir;Fri;Morning
+I03;Dr. Yildiz;;Afternoon

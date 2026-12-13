@@ -1,0 +1,7 @@
+code,title,year,instructorId,theoryHours,labHours,students,roomType
+SENG101,Intro to SE,1,I01,3,2,60,Laboratory
+SENG102,Discrete Math,1,I02,3,0,60,Classroom
+SENG201,OOP,2,I01,3,2,35,Laboratory
+SENG202,Web Programming,2,I03,2,2,25,Laboratory
+SENG301,Architecture,3,I02,3,0,45,Classroom
+SENG302,Testing,3,I03,3,0,45,Classroom

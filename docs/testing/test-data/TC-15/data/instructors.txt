@@ -1,0 +1,7 @@
+# id; name; unavailable slots; preferred times
+# DEMO: Dr. Kaya cannot teach on Monday morning (HC-07), Dr. Yildiz is unavailable all week (-> CONSTRAINT)
+I01;Dr. Kaya;Mon 09-12;
+I02;Dr. Demir;Fri;
+I03;Dr. Yildiz;Mon|Tue|Wed|Thu|Fri;
+I04;Dr. Sahin;Fri;
+I05;Dr. Aksoy;;Morning

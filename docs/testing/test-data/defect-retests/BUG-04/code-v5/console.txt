@@ -1,0 +1,97 @@
+==================================================
+   DEPARTMENT COURSE TIMETABLE MANAGEMENT SYSTEM
+          Software Engineering Department
+==================================================
+ 1. Load input data
+ 2. Generate timetable automatically
+ 3. View timetable by year group
+ 4. View all scheduled sessions
+ 5. View unscheduled sessions and warnings
+ 6. Modify / remove an assignment
+ 7. Generate classroom request email
+ 8. Save timetable to file
+ 0. Exit
+--------------------------------------------------
+Select an option: === LOAD INPUT DATA ===
+Reading data/courses.csv ........ 1 courses loaded
+Reading data/instructors.txt .... 1 instructors loaded
+Reading data/rooms.csv .......... 1 rooms loaded
+Reading data/constraints.txt .... 0 requests loaded (0 mandatory, 0 preferred)
+
+Data loaded with 0 warnings.
+Press Enter to return to the main menu...
+
+==================================================
+   DEPARTMENT COURSE TIMETABLE MANAGEMENT SYSTEM
+          Software Engineering Department
+==================================================
+ 1. Load input data
+ 2. Generate timetable automatically
+ 3. View timetable by year group
+ 4. View all scheduled sessions
+ 5. View unscheduled sessions and warnings
+ 6. Modify / remove an assignment
+ 7. Generate classroom request email
+ 8. Save timetable to file
+ 0. Exit
+--------------------------------------------------
+Select an option: === AUTOMATIC TIMETABLE GENERATION ===
+Step 1/2: Processing fixed-time requests...
+
+Step 2/2: Scheduling remaining sessions (course code order, theory before lab)...
+  [OK]   SENG101-L  Mon 09:00-11:00  LAB-BIG
+
+--------------------------------------------------
+SUMMARY  Total sessions: 1 | Scheduled: 1 | Unscheduled: 0 | Warnings: 0
+--------------------------------------------------
+Press Enter to return to the main menu...
+
+==================================================
+   DEPARTMENT COURSE TIMETABLE MANAGEMENT SYSTEM
+          Software Engineering Department
+==================================================
+ 1. Load input data
+ 2. Generate timetable automatically
+ 3. View timetable by year group
+ 4. View all scheduled sessions
+ 5. View unscheduled sessions and warnings
+ 6. Modify / remove an assignment
+ 7. Generate classroom request email
+ 8. Save timetable to file
+ 0. Exit
+--------------------------------------------------
+Select an option: Year group (1-4): === WEEKLY TIMETABLE - YEAR 1 ===
++-------------+----------------+----------------+----------------+----------------+----------------+
+| Time        | Monday         | Tuesday        | Wednesday      | Thursday       | Friday         |
++-------------+----------------+----------------+----------------+----------------+----------------+
+| 09:00-10:00 | SENG101-L LAB- |                |                |                |                |
+| 10:00-11:00 | SENG101-L LAB- |                |                |                |                |
+| 11:00-12:00 |                |                |                |                |                |
+| 12:00-13:00 |                |                |                |                |                |
+| 13:00-14:00 |                |                |                |                |                |
+| 14:00-15:00 |                |                |                |                |                |
+| 15:00-16:00 |                |                |                |                |                |
+| 16:00-17:00 |                |                |                |                |                |
++-------------+----------------+----------------+----------------+----------------+----------------+
+T = Theory, L = Laboratory
+
+Session details:
+  SENG101-L  Course A                             Dr. Kaya     Mon 09:00-11:00  LAB-BIG
+Press Enter to return to the main menu...
+
+==================================================
+   DEPARTMENT COURSE TIMETABLE MANAGEMENT SYSTEM
+          Software Engineering Department
+==================================================
+ 1. Load input data
+ 2. Generate timetable automatically
+ 3. View timetable by year group
+ 4. View all scheduled sessions
+ 5. View unscheduled sessions and warnings
+ 6. Modify / remove an assignment
+ 7. Generate classroom request email
+ 8. Save timetable to file
+ 0. Exit
+--------------------------------------------------
+Select an option: Goodbye.
+

@@ -1,0 +1,1 @@
+# course or session; request type; value; MANDATORY or PREFERRED

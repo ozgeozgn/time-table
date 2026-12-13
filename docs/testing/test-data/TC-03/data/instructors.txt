@@ -1,0 +1,3 @@
+# id; name; unavailable slots; preferred times
+I01;Dr. Kaya;;
+I02;Dr. Demir;;

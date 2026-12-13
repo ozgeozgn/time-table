@@ -1,0 +1,195 @@
+==================================================
+   DEPARTMENT COURSE TIMETABLE MANAGEMENT SYSTEM
+          Software Engineering Department
+==================================================
+ 1. Load input data
+ 2. Generate timetable automatically
+ 3. View timetable by year group
+ 4. View all scheduled sessions
+ 5. View unscheduled sessions and warnings
+ 6. Modify / remove an assignment
+ 7. Generate classroom request email
+ 8. Save timetable to file
+ 0. Exit
+--------------------------------------------------
+Select an option: === LOAD INPUT DATA ===
+Reading data/courses.csv ........ 6 courses loaded
+Reading data/instructors.txt .... 5 instructors loaded
+Reading data/rooms.csv .......... 4 rooms loaded
+Reading data/constraints.txt .... 3 requests loaded (3 mandatory, 0 preferred)
+
+WARNINGS:
+  courses.csv, line 8: invalid value "three" for theory hours -> record skipped
+  constraints.txt, line 5: course "SENG499" not found -> request ignored
+
+Data loaded with 2 warnings.
+Press Enter to return to the main menu...
+
+==================================================
+   DEPARTMENT COURSE TIMETABLE MANAGEMENT SYSTEM
+          Software Engineering Department
+==================================================
+ 1. Load input data
+ 2. Generate timetable automatically
+ 3. View timetable by year group
+ 4. View all scheduled sessions
+ 5. View unscheduled sessions and warnings
+ 6. Modify / remove an assignment
+ 7. Generate classroom request email
+ 8. Save timetable to file
+ 0. Exit
+--------------------------------------------------
+Select an option: === AUTOMATIC TIMETABLE GENERATION ===
+Step 1/2: Processing fixed-time requests...
+  [OK]   SENG301-T  Wed 13:00-16:00  A101     (fixed by request)
+  [FAIL] SENG305-T  Fixed time Fri 09:00-12:00 (HC-08) violates HC-07: instructor Dr. Sahin is unavailable at Fri 09:00-12:00
+
+Step 2/2: Scheduling remaining sessions (course code order, theory before lab)...
+  [OK]   SENG101-T  Mon 09:00-12:00  A101  
+  [FAIL] SENG101-L  HC-05: no laboratory with capacity >= 70
+  [OK]   SENG201-T  Mon 12:00-15:00  A101  
+  [FAIL] SENG201-L  HC-05: no laboratory with capacity >= 55
+  [OK]   SENG203-T  Tue 09:00-12:00  A101  
+  [OK]   SENG203-L  Tue 12:00-14:00  B202  
+  [OK]   SENG401-T  Mon 09:00-11:00  A102  
+  [OK]   SENG401-L  Tue 09:00-11:00  B202     (special request: must use B202)
+
+--------------------------------------------------
+SUMMARY  Total sessions: 10 | Scheduled: 7 | Unscheduled: 3 | Warnings: 0
+--------------------------------------------------
+Press Enter to return to the main menu...
+
+==================================================
+   DEPARTMENT COURSE TIMETABLE MANAGEMENT SYSTEM
+          Software Engineering Department
+==================================================
+ 1. Load input data
+ 2. Generate timetable automatically
+ 3. View timetable by year group
+ 4. View all scheduled sessions
+ 5. View unscheduled sessions and warnings
+ 6. Modify / remove an assignment
+ 7. Generate classroom request email
+ 8. Save timetable to file
+ 0. Exit
+--------------------------------------------------
+Select an option: === MODIFY / REMOVE AN ASSIGNMENT ===
+Session to modify (e.g. SENG203-L): Current assignment: Tue 12:00-14:00, B202
+1 = move, 2 = remove: New day (Mon-Fri): New start time   : New room         : 
+Checking hard constraints...
+  [X] HC-03: Year 2 already has a session at Mon 12:00-14:00
+Modification REJECTED. The current assignment is kept.
+Try another option? (y/n): New day (Mon-Fri): New start time   : New room         : 
+Checking hard constraints...
+  [OK] All hard constraints satisfied.
+  [!]  SC-01: SENG203 lab is placed before its theory
+Apply the change anyway? (y/n): Change cancelled. The previous assignment is kept.
+
+==================================================
+   DEPARTMENT COURSE TIMETABLE MANAGEMENT SYSTEM
+          Software Engineering Department
+==================================================
+ 1. Load input data
+ 2. Generate timetable automatically
+ 3. View timetable by year group
+ 4. View all scheduled sessions
+ 5. View unscheduled sessions and warnings
+ 6. Modify / remove an assignment
+ 7. Generate classroom request email
+ 8. Save timetable to file
+ 0. Exit
+--------------------------------------------------
+Select an option: === MODIFY / REMOVE AN ASSIGNMENT ===
+Session to modify (e.g. SENG203-L): Current assignment: Tue 12:00-14:00, B202
+1 = move, 2 = remove: New day (Mon-Fri): New start time   : New room         : 
+Checking hard constraints...
+  [OK] All hard constraints satisfied.
+Assignment updated: SENG203-L -> Thu 09:00-11:00, B202
+
+==================================================
+   DEPARTMENT COURSE TIMETABLE MANAGEMENT SYSTEM
+          Software Engineering Department
+==================================================
+ 1. Load input data
+ 2. Generate timetable automatically
+ 3. View timetable by year group
+ 4. View all scheduled sessions
+ 5. View unscheduled sessions and warnings
+ 6. Modify / remove an assignment
+ 7. Generate classroom request email
+ 8. Save timetable to file
+ 0. Exit
+--------------------------------------------------
+Select an option: === MODIFY / REMOVE AN ASSIGNMENT ===
+Session to modify (e.g. SENG203-L): Current assignment: Tue 09:00-11:00, B202
+1 = move, 2 = remove: Remove SENG401-L? It becomes unscheduled. (y/n): Assignment removed: SENG401-L is now unscheduled.
+
+==================================================
+   DEPARTMENT COURSE TIMETABLE MANAGEMENT SYSTEM
+          Software Engineering Department
+==================================================
+ 1. Load input data
+ 2. Generate timetable automatically
+ 3. View timetable by year group
+ 4. View all scheduled sessions
+ 5. View unscheduled sessions and warnings
+ 6. Modify / remove an assignment
+ 7. Generate classroom request email
+ 8. Save timetable to file
+ 0. Exit
+--------------------------------------------------
+Select an option: === ALL SCHEDULED SESSIONS ===
+  Session    Title                                Instructor   Time             Room
+  SENG101-T  Introduction to Software Engineering Dr. Kaya     Mon 09:00-12:00  A101
+  SENG201-T  Object-Oriented Programming          Dr. Demir    Mon 12:00-15:00  A101
+  SENG203-L  Data Structures                      Dr. Kaya     Thu 09:00-11:00  B202
+  SENG203-T  Data Structures                      Dr. Kaya     Tue 09:00-12:00  A101
+  SENG301-T  Software Architecture                Dr. Yildiz   Wed 13:00-16:00  A101
+  SENG401-T  Software Project Management          Dr. Aksoy    Mon 09:00-11:00  A102
+Total: 6 scheduled sessions
+Press Enter to return to the main menu...
+
+==================================================
+   DEPARTMENT COURSE TIMETABLE MANAGEMENT SYSTEM
+          Software Engineering Department
+==================================================
+ 1. Load input data
+ 2. Generate timetable automatically
+ 3. View timetable by year group
+ 4. View all scheduled sessions
+ 5. View unscheduled sessions and warnings
+ 6. Modify / remove an assignment
+ 7. Generate classroom request email
+ 8. Save timetable to file
+ 0. Exit
+--------------------------------------------------
+Select an option: === UNSCHEDULED SESSIONS ===
+#   Session    Year  Hours  Students  Problem type  Reason
+1   SENG101-L  1     2      70        NO ROOM       HC-05: no laboratory with capacity >= 70
+2   SENG201-L  2     2      55        NO ROOM       HC-05: no laboratory with capacity >= 55
+3   SENG305-T  3     3      40        CONSTRAINT    Fixed time Fri 09:00-12:00 (HC-08) violates HC-07: instructor Dr. Sahin is unavailable at Fri 09:00-12:00
+4   SENG401-L  4     2      30        CONSTRAINT    removed by the coordinator
+
+-> NO ROOM sessions can be solved with a classroom request (option 7).
+-> CONSTRAINT sessions must be resolved by the coordinator (change the request or contact the instructor).
+
+=== SOFT-CONSTRAINT WARNINGS ===
+No warnings.
+Press Enter to return to the main menu...
+
+==================================================
+   DEPARTMENT COURSE TIMETABLE MANAGEMENT SYSTEM
+          Software Engineering Department
+==================================================
+ 1. Load input data
+ 2. Generate timetable automatically
+ 3. View timetable by year group
+ 4. View all scheduled sessions
+ 5. View unscheduled sessions and warnings
+ 6. Modify / remove an assignment
+ 7. Generate classroom request email
+ 8. Save timetable to file
+ 0. Exit
+--------------------------------------------------
+Select an option: Goodbye.
+

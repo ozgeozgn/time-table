@@ -1,0 +1,121 @@
+==================================================
+   DEPARTMENT COURSE TIMETABLE MANAGEMENT SYSTEM
+          Software Engineering Department
+==================================================
+ 1. Load input data
+ 2. Generate timetable automatically
+ 3. View timetable by year group
+ 4. View all scheduled sessions
+ 5. View unscheduled sessions and warnings
+ 6. Modify / remove an assignment
+ 7. Generate classroom request email
+ 8. Save timetable to file
+ 0. Exit
+--------------------------------------------------
+Select an option: === LOAD INPUT DATA ===
+Reading data/courses.csv ........ 2 courses loaded
+Reading data/instructors.txt .... 2 instructors loaded
+Reading data/rooms.csv .......... 2 rooms loaded
+Reading data/constraints.txt .... 0 requests loaded (0 mandatory, 0 preferred)
+
+Data loaded with 0 warnings.
+Press Enter to return to the main menu...
+
+==================================================
+   DEPARTMENT COURSE TIMETABLE MANAGEMENT SYSTEM
+          Software Engineering Department
+==================================================
+ 1. Load input data
+ 2. Generate timetable automatically
+ 3. View timetable by year group
+ 4. View all scheduled sessions
+ 5. View unscheduled sessions and warnings
+ 6. Modify / remove an assignment
+ 7. Generate classroom request email
+ 8. Save timetable to file
+ 0. Exit
+--------------------------------------------------
+Select an option: === AUTOMATIC TIMETABLE GENERATION ===
+Step 1/2: Processing fixed-time requests...
+  (no mandatory fixed-time requests)
+
+Step 2/2: Scheduling remaining sessions (course code order, theory before lab)...
+  [OK]   SENG101-T  Mon 09:00-12:00  A101  
+  [OK]   SENG102-T  Mon 12:00-15:00  A101  
+
+--------------------------------------------------
+SUMMARY  Total sessions: 2 | Scheduled: 2 | Unscheduled: 0 | Warnings: 0
+--------------------------------------------------
+Press Enter to return to the main menu...
+
+==================================================
+   DEPARTMENT COURSE TIMETABLE MANAGEMENT SYSTEM
+          Software Engineering Department
+==================================================
+ 1. Load input data
+ 2. Generate timetable automatically
+ 3. View timetable by year group
+ 4. View all scheduled sessions
+ 5. View unscheduled sessions and warnings
+ 6. Modify / remove an assignment
+ 7. Generate classroom request email
+ 8. Save timetable to file
+ 0. Exit
+--------------------------------------------------
+Select an option: === MODIFY / REMOVE AN ASSIGNMENT ===
+Session to modify (e.g. SENG203-L): Current assignment: Mon 12:00-15:00, A101
+1 = move, 2 = remove: New day (Mon-Fri): New start time   : New room         : 
+Checking hard constraints...
+  [X] HC-03: Year 1 already has a session at Mon 09:00-12:00
+Modification REJECTED. The current assignment is kept.
+Try another option? (y/n): 
+==================================================
+   DEPARTMENT COURSE TIMETABLE MANAGEMENT SYSTEM
+          Software Engineering Department
+==================================================
+ 1. Load input data
+ 2. Generate timetable automatically
+ 3. View timetable by year group
+ 4. View all scheduled sessions
+ 5. View unscheduled sessions and warnings
+ 6. Modify / remove an assignment
+ 7. Generate classroom request email
+ 8. Save timetable to file
+ 0. Exit
+--------------------------------------------------
+Select an option: Year group (1-4): === WEEKLY TIMETABLE - YEAR 1 ===
++-------------+----------------+----------------+----------------+----------------+----------------+
+| Time        | Monday         | Tuesday        | Wednesday      | Thursday       | Friday         |
++-------------+----------------+----------------+----------------+----------------+----------------+
+| 09:00-10:00 | SENG101-T A101 |                |                |                |                |
+| 10:00-11:00 | SENG101-T A101 |                |                |                |                |
+| 11:00-12:00 | SENG101-T A101 |                |                |                |                |
+| 12:00-13:00 | SENG102-T A101 |                |                |                |                |
+| 13:00-14:00 | SENG102-T A101 |                |                |                |                |
+| 14:00-15:00 | SENG102-T A101 |                |                |                |                |
+| 15:00-16:00 |                |                |                |                |                |
+| 16:00-17:00 |                |                |                |                |                |
++-------------+----------------+----------------+----------------+----------------+----------------+
+T = Theory, L = Laboratory
+
+Session details:
+  SENG101-T  Course A                             Dr. Kaya     Mon 09:00-12:00  A101
+  SENG102-T  Course B                             Dr. Demir    Mon 12:00-15:00  A101
+Press Enter to return to the main menu...
+
+==================================================
+   DEPARTMENT COURSE TIMETABLE MANAGEMENT SYSTEM
+          Software Engineering Department
+==================================================
+ 1. Load input data
+ 2. Generate timetable automatically
+ 3. View timetable by year group
+ 4. View all scheduled sessions
+ 5. View unscheduled sessions and warnings
+ 6. Modify / remove an assignment
+ 7. Generate classroom request email
+ 8. Save timetable to file
+ 0. Exit
+--------------------------------------------------
+Select an option: Goodbye.
+

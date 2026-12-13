@@ -1,0 +1,2 @@
+# course or session; request type; value; MANDATORY or PREFERRED
+SENG101-T;REQUIRED_ROOM;A102;PREFERRED

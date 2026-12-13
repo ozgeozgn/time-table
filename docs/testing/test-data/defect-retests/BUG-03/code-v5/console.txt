@@ -1,0 +1,64 @@
+==================================================
+   DEPARTMENT COURSE TIMETABLE MANAGEMENT SYSTEM
+          Software Engineering Department
+==================================================
+ 1. Load input data
+ 2. Generate timetable automatically
+ 3. View timetable by year group
+ 4. View all scheduled sessions
+ 5. View unscheduled sessions and warnings
+ 6. Modify / remove an assignment
+ 7. Generate classroom request email
+ 8. Save timetable to file
+ 0. Exit
+--------------------------------------------------
+Select an option: === LOAD INPUT DATA ===
+Reading data/courses.csv ........ 2 courses loaded
+Reading data/instructors.txt .... 2 instructors loaded
+Reading data/rooms.csv .......... 1 rooms loaded
+Reading data/constraints.txt .... 2 requests loaded (2 mandatory, 0 preferred)
+
+Data loaded with 0 warnings.
+Press Enter to return to the main menu...
+
+==================================================
+   DEPARTMENT COURSE TIMETABLE MANAGEMENT SYSTEM
+          Software Engineering Department
+==================================================
+ 1. Load input data
+ 2. Generate timetable automatically
+ 3. View timetable by year group
+ 4. View all scheduled sessions
+ 5. View unscheduled sessions and warnings
+ 6. Modify / remove an assignment
+ 7. Generate classroom request email
+ 8. Save timetable to file
+ 0. Exit
+--------------------------------------------------
+Select an option: === AUTOMATIC TIMETABLE GENERATION ===
+Step 1/2: Processing fixed-time requests...
+  [OK]   SENG101-T  Mon 09:00-11:00  A101     (fixed by request)
+  [OK]   SENG102-T  Mon 14:00-17:00  A101     (fixed by request)
+  [WARN] SC-03: Year 1 will have a 3-hour gap on Monday (11:00-14:00)
+
+--------------------------------------------------
+SUMMARY  Total sessions: 2 | Scheduled: 2 | Unscheduled: 0 | Warnings: 1
+--------------------------------------------------
+Press Enter to return to the main menu...
+
+==================================================
+   DEPARTMENT COURSE TIMETABLE MANAGEMENT SYSTEM
+          Software Engineering Department
+==================================================
+ 1. Load input data
+ 2. Generate timetable automatically
+ 3. View timetable by year group
+ 4. View all scheduled sessions
+ 5. View unscheduled sessions and warnings
+ 6. Modify / remove an assignment
+ 7. Generate classroom request email
+ 8. Save timetable to file
+ 0. Exit
+--------------------------------------------------
+Select an option: Goodbye.
+

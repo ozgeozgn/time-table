@@ -1,0 +1,10 @@
+year,day,start,end,session,course,title,instructor,room
+1,Tue,09:00,12:00,SENG101-T,SENG101,Intro to SE,Dr. Kaya,A101
+1,Tue,13:00,15:00,SENG101-L,SENG101,Intro to SE,Dr. Kaya,B202
+1,Thu,13:00,16:00,SENG102-T,SENG102,Discrete Math,Dr. Demir,A101
+2,Mon,12:00,15:00,SENG201-T,SENG201,OOP,Dr. Kaya,A102
+2,Mon,15:00,17:00,SENG201-L,SENG201,OOP,Dr. Kaya,B202
+2,Tue,13:00,15:00,SENG202-T,SENG202,Web Programming,Dr. Yildiz,A101
+2,Tue,15:00,17:00,SENG202-L,SENG202,Web Programming,Dr. Yildiz,B201
+3,Wed,09:00,12:00,SENG301-T,SENG301,Architecture,Dr. Demir,A101
+3,Wed,13:00,16:00,SENG302-T,SENG302,Testing,Dr. Yildiz,A101

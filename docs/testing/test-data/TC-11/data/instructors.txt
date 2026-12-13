@@ -1,0 +1,7 @@
+# id; name; unavailable slots; preferred times
+# slots: <Day> or <Day> <HH>-<HH>, several separated by |; preferred: Morning, Afternoon or empty
+I01;Dr. Kaya;;
+I02;Dr. Demir;Fri;
+I03;Dr. Yildiz;;
+I04;Dr. Sahin;Fri;
+I05;Dr. Aksoy;;Morning

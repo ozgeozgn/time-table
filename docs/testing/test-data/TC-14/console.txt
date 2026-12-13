@@ -1,0 +1,110 @@
+==================================================
+   DEPARTMENT COURSE TIMETABLE MANAGEMENT SYSTEM
+          Software Engineering Department
+==================================================
+ 1. Load input data
+ 2. Generate timetable automatically
+ 3. View timetable by year group
+ 4. View all scheduled sessions
+ 5. View unscheduled sessions and warnings
+ 6. Modify / remove an assignment
+ 7. Generate classroom request email
+ 8. Save timetable to file
+ 0. Exit
+--------------------------------------------------
+Select an option: === LOAD INPUT DATA ===
+Reading data/courses.csv ........ 6 courses loaded
+Reading data/instructors.txt .... 3 instructors loaded
+Reading data/rooms.csv .......... 4 rooms loaded
+Reading data/constraints.txt .... 3 requests loaded (2 mandatory, 1 preferred)
+
+Data loaded with 0 warnings.
+Press Enter to return to the main menu...
+
+==================================================
+   DEPARTMENT COURSE TIMETABLE MANAGEMENT SYSTEM
+          Software Engineering Department
+==================================================
+ 1. Load input data
+ 2. Generate timetable automatically
+ 3. View timetable by year group
+ 4. View all scheduled sessions
+ 5. View unscheduled sessions and warnings
+ 6. Modify / remove an assignment
+ 7. Generate classroom request email
+ 8. Save timetable to file
+ 0. Exit
+--------------------------------------------------
+Select an option: === AUTOMATIC TIMETABLE GENERATION ===
+Step 1/2: Processing fixed-time requests...
+  [OK]   SENG301-T  Wed 09:00-12:00  A101     (fixed by request)
+
+Step 2/2: Scheduling remaining sessions (course code order, theory before lab)...
+  [OK]   SENG101-T  Tue 09:00-12:00  A101  
+  [OK]   SENG101-L  Tue 13:00-15:00  B202  
+  [OK]   SENG102-T  Thu 13:00-16:00  A101  
+  [OK]   SENG201-T  Mon 12:00-15:00  A102  
+  [OK]   SENG201-L  Mon 15:00-17:00  B202  
+  [OK]   SENG202-T  Tue 13:00-15:00  A101  
+  [OK]   SENG202-L  Tue 15:00-17:00  B201     (special request: must use B201)
+  [OK]   SENG302-T  Wed 13:00-16:00  A101  
+  [WARN] SC-02: SENG102-T placed at Thu 13:00-16:00; Dr. Demir prefers morning hours
+
+--------------------------------------------------
+SUMMARY  Total sessions: 9 | Scheduled: 9 | Unscheduled: 0 | Warnings: 1
+--------------------------------------------------
+Press Enter to return to the main menu...
+
+==================================================
+   DEPARTMENT COURSE TIMETABLE MANAGEMENT SYSTEM
+          Software Engineering Department
+==================================================
+ 1. Load input data
+ 2. Generate timetable automatically
+ 3. View timetable by year group
+ 4. View all scheduled sessions
+ 5. View unscheduled sessions and warnings
+ 6. Modify / remove an assignment
+ 7. Generate classroom request email
+ 8. Save timetable to file
+ 0. Exit
+--------------------------------------------------
+Select an option: Saved 9 sessions to output/timetable.csv
+
+==================================================
+   DEPARTMENT COURSE TIMETABLE MANAGEMENT SYSTEM
+          Software Engineering Department
+==================================================
+ 1. Load input data
+ 2. Generate timetable automatically
+ 3. View timetable by year group
+ 4. View all scheduled sessions
+ 5. View unscheduled sessions and warnings
+ 6. Modify / remove an assignment
+ 7. Generate classroom request email
+ 8. Save timetable to file
+ 0. Exit
+--------------------------------------------------
+Select an option: === UNSCHEDULED SESSIONS ===
+All sessions are scheduled.
+
+=== SOFT-CONSTRAINT WARNINGS ===
+- SC-02: SENG102-T placed at Thu 13:00-16:00; Dr. Demir prefers morning hours
+Press Enter to return to the main menu...
+
+==================================================
+   DEPARTMENT COURSE TIMETABLE MANAGEMENT SYSTEM
+          Software Engineering Department
+==================================================
+ 1. Load input data
+ 2. Generate timetable automatically
+ 3. View timetable by year group
+ 4. View all scheduled sessions
+ 5. View unscheduled sessions and warnings
+ 6. Modify / remove an assignment
+ 7. Generate classroom request email
+ 8. Save timetable to file
+ 0. Exit
+--------------------------------------------------
+Select an option: Goodbye.
+

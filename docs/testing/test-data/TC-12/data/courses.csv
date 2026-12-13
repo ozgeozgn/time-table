@@ -1,0 +1,8 @@
+code,title,year,instructorId,theoryHours,labHours,students,roomType
+SENG101,Introduction to Software Engineering,1,I01,3,2,70,Laboratory
+SENG204,Database Systems,2,I02,three,2,45,Laboratory
+SENG205,Missing Fields,2,I02,3
+SENG206,Unknown Instructor,2,I99,3,0,30,Classroom
+SENG207,Bad Room Type,2,I01,3,0,30,Studio
+SENG101,Duplicate Code,1,I01,3,0,30,Classroom
+SENG301,Software Architecture,3,I02,3,0,45,Classroom

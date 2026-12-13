@@ -1,0 +1,3 @@
+code,title,year,instructorId,theoryHours,labHours,students,roomType
+SENG101,Course A,1,I01,2,0,30,Classroom
+SENG102,Course B,1,I02,3,0,30,Classroom
