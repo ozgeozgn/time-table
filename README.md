@@ -9,6 +9,12 @@ A Java console application that automatically creates a weekly course timetable 
 | Elif Göndür | [@elifgondur](https://github.com/elifgondur) |
 | Özge Özgen | [@ozgeozgn](https://github.com/ozgeozgn) |
 
+## Demo Video
+
+**[Watch the demo video (4:42)](https://drive.google.com/file/d/164Xt-6OnD2e9-X42CTqQQ-xsuMh_-DF5/view?usp=sharing)** (Google Drive, anyone with the link can view)
+
+The video shows loading the input files, automatic timetable generation and how the scheduler checks the hard constraints, the Year 2 timetable, the unscheduled sessions, a classroom request email, saving the timetable to a file, and a manual change that is rejected (HC-02, HC-05) before a valid alternative is accepted.
+
 ## Requirements
 
 - Java 17 or later
@@ -91,7 +97,7 @@ The files in `output/` in the repository are sample outputs of the instructor's 
 | Code v4 | `code-v4` | 02.12.2026 | Working core scheduling with HC-07 and HC-09; timetable views and unscheduled sessions (options 3–5, Screens 4 and 5) |
 | Code v5 | `code-v5` | 12.12.2026 | Special requests (HC-08 fixed times, required and preferred rooms), instructor preferences, soft-constraint warnings SC-01 – SC-04, modify / remove an assignment (option 6, Screen 6) |
 | Code v6 | `code-v6` | 12.12.2026 | Classroom request email draft with a suggested time (option 7, Screen 7), saving the timetable to `output/timetable.csv` (option 8), fixes from testing |
-| Final | `final` | 19.12.2026 | Final release: the code of `code-v6` with SRS-final, SDD-final, Test-Results (all 15 test cases pass) and the Final Project Report |
+| Final | `final` | 19.12.2026 | Final release: the code of `code-v6` with SRS-final, SDD-final, Test-Results (all 15 test cases pass), the Final Project Report and the demo video |
 
 ## Known Limitations
 
@@ -108,6 +114,7 @@ The files in `output/` in the repository are sample outputs of the instructor's 
 
 ## Documents
 
+- Demo video: see [Demo Video](#demo-video) above
 - Final Project Report: `docs/Final-Project-Report.pdf` (SRS, SDD, class diagram, flowchart, algorithm and limitations, test results and sample outputs in one file)
 - SRS: `docs/requirements/SRS-final.pdf` (earlier versions: SRS-v1, SRS-v2)
 - SDD: `docs/design/SDD-final.pdf`, with `class-diagram-final` and `flowchart-final` (`.drawio` and `.png`)
