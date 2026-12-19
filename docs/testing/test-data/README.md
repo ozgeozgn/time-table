@@ -30,4 +30,4 @@ Each member compiled tag `final` on their own computer and repeated TC-02 and TC
 | Date | Member | Environment | Result |
 |---|---|---|---|
 | 13.12.2026 | Elif Göndür | Windows 11, Java 17.0.21 (Temurin), IntelliJ terminal (PowerShell) | Option 2 on the sample data: 10 sessions, 7 scheduled, 3 unscheduled, 0 warnings. TC-02 and TC-11: the output is the same as `console.txt` (`Compare-Object` shows no difference). |
-| 13.12.2026 | Özge Özgen | macOS (MacBook Pro), terminal | TC-02 (a change that breaks HC-01 is rejected and the original assignment is kept) and TC-11 (an invalid room is rejected; the classroom request email is generated and saved): **PASS**, the output is the same as `console.txt` (`diff` shows no difference). |
+| 13.12.2026 | Özge Özgen | macOS (MacBook Pro), Java 21.0.13 (Temurin), terminal | TC-02 (a change that breaks HC-01 is rejected and the original assignment is kept) and TC-11 (an invalid room is rejected; the classroom request email is generated and saved): **PASS**, the output is the same as `console.txt` (`diff` shows no difference). |
