@@ -70,15 +70,16 @@ The files in `output/` in the repository are sample outputs of the instructor's 
 
 ## Repository Structure
 
-    docs/requirements/        SRS versions
-    docs/design/              SDD versions and diagram source files
-    docs/testing/             Test results
-    docs/testing/test-data/   Input, menu input and console output of every test case
-    docs/checkpoints/         Checkpoint reports
-    docs/team-agreement.md    Team agreement
-    data/                     Input files
-    src/                      Java source code
-    output/                   Generated timetables and emails
+    docs/Final-Project-Report.pdf   Final Project Report (all final documents in one file)
+    docs/requirements/              SRS versions
+    docs/design/                    SDD versions and diagram source files
+    docs/testing/                   Test results
+    docs/testing/test-data/         Input, menu input and console output of every test case
+    docs/checkpoints/               Checkpoint reports
+    docs/team-agreement.md          Team agreement
+    data/                           Input files
+    src/                            Java source code
+    output/                         Generated timetables and emails
 
 ## Versions
 
@@ -90,7 +91,7 @@ The files in `output/` in the repository are sample outputs of the instructor's 
 | Code v4 | `code-v4` | 02.12.2026 | Working core scheduling with HC-07 and HC-09; timetable views and unscheduled sessions (options 3–5, Screens 4 and 5) |
 | Code v5 | `code-v5` | 12.12.2026 | Special requests (HC-08 fixed times, required and preferred rooms), instructor preferences, soft-constraint warnings SC-01 – SC-04, modify / remove an assignment (option 6, Screen 6) |
 | Code v6 | `code-v6` | 12.12.2026 | Classroom request email draft with a suggested time (option 7, Screen 7), saving the timetable to `output/timetable.csv` (option 8), fixes from testing |
-| Final | `final` | 13.12.2026 | Final release: the code of `code-v6` with SRS-final, SDD-final and Test-Results (all 15 test cases pass) |
+| Final | `final` | 19.12.2026 | Final release: the code of `code-v6` with SRS-final, SDD-final, Test-Results (all 15 test cases pass) and the Final Project Report |
 
 ## Known Limitations
 
@@ -99,6 +100,7 @@ The files in `output/` in the repository are sample outputs of the instructor's 
 - The program works with whole-hour slots between 09:00 and 17:00, Monday to Friday.
 - The algorithm is first-fit without backtracking: a placed session is never moved, so a session may stay unscheduled although moving an earlier one would free a slot. The timetable is not guaranteed to be optimal.
 - Rooms are tried in alphabetical order, not smallest first, so a small class can take a large room that a later course needs.
+- Sessions are taken in the order of their course code (mandatory fixed times first), not by difficulty, so a large or highly constrained session may be processed late.
 - When a session without a fixed time cannot be placed, the reason is the general "no slot and room satisfy all hard constraints" and does not name the rule (e.g. an instructor who is unavailable all week, TC-06).
 - A preferred fixed time is tried before the instructor's preferred hours, so it can cause an SC-02 warning (TC-14).
 - Option 6 moves or removes scheduled sessions only; a removed or unscheduled session can be placed again only by generating the timetable again (option 2).
@@ -106,6 +108,7 @@ The files in `output/` in the repository are sample outputs of the instructor's 
 
 ## Documents
 
+- Final Project Report: `docs/Final-Project-Report.pdf` (SRS, SDD, class diagram, flowchart, algorithm and limitations, test results and sample outputs in one file)
 - SRS: `docs/requirements/SRS-final.pdf` (earlier versions: SRS-v1, SRS-v2)
 - SDD: `docs/design/SDD-final.pdf`, with `class-diagram-final` and `flowchart-final` (`.drawio` and `.png`)
 - Test results: `docs/testing/Test-Results.pdf`; to repeat a test, see `docs/testing/test-data/README.md`
